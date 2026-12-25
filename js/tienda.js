@@ -1,6 +1,6 @@
 const STORE_CONFIG = {
   brandName: "ICNOTL",
-  whatsappNumber: "5215500000000",
+  whatsappNumber: "524423233458",
   currency: "MXN"
 };
 
