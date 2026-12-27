@@ -12,15 +12,20 @@ const ICNOTL = {
   medidas: [],                   // Ej.: [["S", 56, 70], ["M", 58, 72]] = talla, ancho y largo en cm
   // venta: true  = se puede comprar.  venta: false = aparece en "Próximamente", sin botón de compra.
   // Para poner a la venta un modelo: cambia venta a true y agrega su precio.
+  // tresd = playera 3D. img: PNG o WebP con fondo transparente en img/3d/. ancho y arriba en cm:
+  // ancho impreso, y altura a la que empieza el diseño (0 = punto alto del hombro, -72 = bajo de la playera).
+  // lavada: true da el negro deslavado. fondo: "rojo" o "concreto". Sin tresd se muestran solo las fotos.
   productos: [
     { id: "el-ultimo-abrazo", nombre: "El Último Abrazo", venta: true, precio: 549, detalle: true,
       alt: "Playera negra deslavada con un guerrero y su amada besándose frente a un muro rojo",
       frase: "Tenochtitlan arde. Él tiene que volver a la batalla. Ella lo detiene un segundo más.",
-      detalles: ["Estampado grande en la espalda, en hueso y rojo", "Logotipo completo en el pecho", "Playera negra oversize de algodón"] },
+      detalles: ["Estampado grande en la espalda, en hueso y rojo", "Logotipo completo en el pecho", "Playera negra oversize de algodón"],
+      tresd: { fondo: "rojo", lavada: true, espalda: { img: "el-ultimo-abrazo-espalda.webp", ancho: 28.4, arriba: -9.5 }, pecho: { img: "el-ultimo-abrazo-pecho.webp", ancho: 10, arriba: -17 } } },
     { id: "el-clasico", nombre: "El Clásico", venta: true, precio: 549, detalle: true,
       alt: "Playera negra con el corazón partido por un rayo y el nombre ICNOTL",
       frase: "Un corazón partido por un rayo. El símbolo de quienes perdieron su historia y salieron a buscarla.",
-      detalles: ["Corazón y nombre en la espalda, en blanco", "Corazón pequeño en el pecho", "Playera negra oversize de algodón"] },
+      detalles: ["Corazón y nombre en la espalda, en blanco", "Corazón pequeño en el pecho", "Playera negra oversize de algodón"],
+      tresd: { fondo: "concreto", espalda: { img: "el-clasico-espalda.webp", ancho: 27.6, arriba: -11 }, pecho: { img: "el-clasico-pecho.webp", ancho: 9, arriba: -18 } } },
     { id: "ni-un-paso-atras", nombre: "Ni un paso atrás", venta: false,
       alt: "Playera negra deslavada con un guerrero agazapado frente a un sol rojo",
       frase: "El juramento del cuachic, en la espalda." },
