@@ -133,7 +133,7 @@ export async function monta(caja, d, { quieta = false, alGirar = () => {} } = {}
   const r = new WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance' });
   r.toneMapping = NeutralToneMapping; r.toneMappingExposure = 1.05; r.shadowMap.enabled = true; r.shadowMap.type = PCFShadowMap;
   const { mat, sombra, u } = material(d);
-  const caja4 = (t, c) => new Vector4(0, c.arriba, c.ancho, c.ancho * t.image.height / t.image.width);
+  const caja4 = (t, c) => new Vector4(c.x || 0, c.arriba, c.ancho, c.ancho * t.image.height / t.image.width);
   u.uEsp.value = te; u.uPec.value = tp; u.uCajaE.value = caja4(te, d.espalda); u.uCajaP.value = caja4(tp, d.pecho);
   const esc = new Scene(), cam = new PerspectiveCamera(22, 1, 50, 700), giro = new Group(), m = new Mesh(geo, mat);
   m.castShadow = m.receiveShadow = true; m.customDepthMaterial = sombra; m.frustumCulled = false; giro.add(m); esc.add(giro);
